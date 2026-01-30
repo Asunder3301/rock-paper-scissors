@@ -1,11 +1,9 @@
-//getComputerChoice
-//store that number in a variable
-//switch statement 
-
+ 
 function getComputerChoice() {
-    let a = Math.floor(Math.random() * (3 - 1 + 1) + 1);
+    //Gets a number between 1-3
+    let choice = Math.floor(Math.random() * (3 - 1 + 1) + 1);
 
-    switch (a) {
+    switch (choice) {
         case 1:
             console.log("Rock!");
             break;
@@ -16,8 +14,4 @@ function getComputerChoice() {
             console.log("Scissors!");
             break;
     }
-}
-
-for(let i = 0; i < 10; i++) {
-    getComputerChoice();
 }
