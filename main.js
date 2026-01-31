@@ -17,6 +17,9 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     let choice = prompt("Please enter: rock, paper, or scissors", "(e.g. Paper)");
+    choice = choice.toUpperCase();
 
     console.log(choice);
 }
+
+getHumanChoice();
