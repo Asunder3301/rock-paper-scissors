@@ -4,20 +4,26 @@ function getComputerChoice() {
 
     switch (choice) {
         case 1:
-            console.log("Rock!");
+            console.log("ROCK");
             break;
         case 2:
-            console.log("Paper!");
+            console.log("PAPER");
             break;
         case 3:
-            console.log("Scissors!");
+            console.log("SCISSORS");
             break;
     }
 }
 
 function getHumanChoice() {
-    let choice = prompt("Please enter: rock, paper, or scissors", "(e.g. Paper)");
+    let choice = prompt("Enter: rock, paper, or scissors", "(e.g. Paper)");
     choice = choice.toUpperCase();
+
+    //Handles invalid input
+    while (choice != "ROCK" && choice != "PAPER" && choice != "SCISSORS") {
+        choice = prompt("Invalid Choice. Please enter: rock, paper, scissors", "(e.g. Paper)");
+        choice = choice.toUpperCase();
+    }
 
     console.log(choice);
 }
