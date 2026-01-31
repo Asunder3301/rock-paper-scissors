@@ -1,4 +1,3 @@
- 
 function getComputerChoice() {
     //Gets a number between 1-3
     let choice = Math.floor(Math.random() * (3 - 1 + 1) + 1);
@@ -14,4 +13,10 @@ function getComputerChoice() {
             console.log("Scissors!");
             break;
     }
+}
+
+function getHumanChoice() {
+    let choice = prompt("Please enter: rock, paper, or scissors", "(e.g. Paper)");
+
+    console.log(choice);
 }
