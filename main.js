@@ -1,18 +1,26 @@
+let humanScore = 0;
+let computerScore = 0;
+
 function getComputerChoice() {
     //Gets a number between 1-3
     let choice = Math.floor(Math.random() * (3 - 1 + 1) + 1);
 
     switch (choice) {
         case 1:
-            console.log("ROCK");
+            choice = "ROCK";
+            // console.log("ROCK");
             break;
         case 2:
-            console.log("PAPER");
+            choice = "PAPER";
+            // console.log("PAPER");
             break;
         case 3:
-            console.log("SCISSORS");
+            choice = "SCISSORS";
+            // console.log("SCISSORS");
             break;
     }
+
+    return choice;
 }
 
 function getHumanChoice() {
@@ -25,7 +33,43 @@ function getHumanChoice() {
         choice = choice.toUpperCase();
     }
 
-    console.log(choice);
+    return choice;
 }
 
-getHumanChoice();
+function playRound(computerChoice, humanChoice) {
+    if (computerChoice == "ROCK" && humanChoice == "PAPER") {
+        humanScore++;
+        console.log("You Win! Paper beats Rock!");
+        console.log(`Compuer's score: ${computerScore}`);
+        console.log(`Your score: ${humanScore}`);
+    } else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
+        computerScore++;
+        console.log("You lose! Rock beats Scissors!");
+        console.log(`Compuer's score: ${computerScore}`);
+        console.log(`Your score: ${humanScore}`);
+    } else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
+        computerScore++;
+        console.log("You lose! Paper beats Rock!");
+        console.log(`Compuer's score: ${computerScore}`);
+        console.log(`Your score: ${humanScore}`);
+    } else if (computerChoice == "PAPER" && humanChoice == "SCISSORS") {
+        humanScore++;
+        console.log("You Win! Scissors beats Paper!");
+        console.log(`Compuer's score: ${computerScore}`);
+        console.log(`Your score: ${humanScore}`);
+    } else if (computerChoice == "SCISSORS" && humanChoice == "ROCK") {
+        humanScore++;
+        console.log("You Win! Rock beats Scissors!");
+        console.log(`Compuer's score: ${computerScore}`);
+        console.log(`Your score: ${humanScore}`);
+    } else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
+        computerScore++;
+        console.log("You lose! Scissors beats Paper!");
+        console.log(`Compuer's score: ${computerScore}`);
+        console.log(`Your score: ${humanScore}`);
+    } else {
+        console.log("Tie! Try again!");
+    }
+}
+
+// playRound(getComputerChoice(), getHumanChoice());
