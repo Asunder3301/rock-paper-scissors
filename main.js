@@ -26,7 +26,13 @@ function displayScore() {
     console.log("\n")
     }
 
-function playRound(computerChoice, humanChoice) {
+function playGame(computerChoice, humanChoice) {
+
+    //Ends game 
+    if (humanScore === 5 || computerScore === 5) {
+        console.log("The game is over! Refresh to play again.");
+        return; 
+    }
 
     if (computerChoice == "ROCK" && humanChoice == "PAPER") {
         humanScore++;
@@ -58,10 +64,10 @@ function playRound(computerChoice, humanChoice) {
 }
 
 let rockBtn = document.querySelector(".rock")
-rockBtn.addEventListener('click', () => playRound(getComputerChoice(), "ROCK"));
+rockBtn.addEventListener('click', () => playGame(getComputerChoice(), "ROCK"));
 
 let paperBtn = document.querySelector(".paper")
-paperBtn.addEventListener('click', () => playRound(getComputerChoice(), "PAPER"));
+paperBtn.addEventListener('click', () => playGame(getComputerChoice(), "PAPER"));
 
 let scissorsBtn = document.querySelector(".scissors")
-scissorsBtn.addEventListener('click', () => playRound(getComputerChoice(), "SCISSORS"));
+scissorsBtn.addEventListener('click', () => playGame(getComputerChoice(), "SCISSORS"));
