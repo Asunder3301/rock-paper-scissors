@@ -19,7 +19,7 @@ function getComputerChoice() {
 
 function displayChoice(computerChoice, humanChoice) {
     let choices = document.querySelector(".choices");
-    choices.textContent = `Your Choice: ${humanChoice}  Computer Choice: ${computerChoice}`;
+    choices.textContent = `Your Choice: ${humanChoice} ---- Computer Choice: ${computerChoice}`;
 }
 
 function displayWinner(num) {
@@ -36,7 +36,7 @@ function displayWinner(num) {
 
 function displayScore() {
     let scoreText = document.querySelector(".score");
-    scoreText.textContent = `Your Score: ${humanScore}  Computer Score: ${computerScore}`;
+    scoreText.textContent = `Your Score: ${humanScore} ---- Computer Score: ${computerScore}`;
     }
 
 function playGame(computerChoice, humanChoice) {

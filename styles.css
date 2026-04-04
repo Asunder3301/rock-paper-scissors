@@ -40,6 +40,27 @@ img {
     width: 150px;
     background-color: rgb(169, 169, 169);
 }
+
 button:active, button:active img {
-    background-color: lightgrey;
+    background-color: rgb(211, 211, 211);
+}
+
+.text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    width: 620px;
+    height: 100px;
+    border: 5px solid rgb(169, 169, 169);
+    border-radius: 5px;
+    text-align: center;
+    background-color: rgb(211, 211, 211);
+}
+
+p {
+    font-family: monospace;
+    font-size: 1.2em;
+    background-color: rgb(211, 211, 211);
 }
