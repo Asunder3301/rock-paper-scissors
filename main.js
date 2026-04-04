@@ -17,69 +17,59 @@ function getComputerChoice() {
     return choice;
 }
 
-function displayChoice(computerChoice, humanChoice) {
-    let choices = document.querySelector(".choices");
-    choices.textContent = `Your Choice: ${humanChoice} ---- Computer Choice: ${computerChoice}`;
-}
+function renderRound(message, computerChoice, humanChoice, showFullDetails) {
+    const container = document.querySelector(".text-container");
+    container.textContent = "";
 
-function displayWinner(num) {
-    let winnerText = document.querySelector(".winner");
+    if (showFullDetails === true) {
+        const choice = document.createElement("p");
+        choice.textContent = `Your Choice: ${humanChoice} ---- Computer Choice: ${computerChoice}`
 
-    if(num === 1) {
-        winnerText.textContent = "You Win The Round!";
-    } else if (num === 2) {
-        winnerText.textContent = "You Lose the Round!";
-    } else {
-        winnerText.textContent = "Tie! Try again!"
+        const score = document.createElement("p");
+        score.textContent = `Your Score: ${humanScore} ---- Computer Score: ${computerScore}`;
+
+        container.append(choice, score)
     }
-}
 
-function displayScore() {
-    let scoreText = document.querySelector(".score");
-    scoreText.textContent = `Your Score: ${humanScore} ---- Computer Score: ${computerScore}`;
-    }
+    const results = document.createElement("p");
+    results.textContent = message;
+    container.appendChild(results);
+}
 
 function playGame(computerChoice, humanChoice) {
-
     //Ends game 
     if (humanScore === 5 || computerScore === 5) {
-        console.log("The game is over! Refresh to play again.");
+        renderRound("The game is over! Refresh to play again!", false);
         return; 
     }
 
+    let resultsMessage = "";
+    let showFullDetails = true;
+
     if (computerChoice == "ROCK" && humanChoice == "PAPER") {
         humanScore++;
-        displayChoice(computerChoice, humanChoice);
-        displayScore();
-        displayWinner(1);
+        resultsMessage = "You Win The Round!";
     } else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
         computerScore++;
-        displayChoice(computerChoice, humanChoice);
-        displayScore();
-        displayWinner(2);
+        resultsMessage = "You Lose the Round!";
     } else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
         computerScore++;
-        displayChoice(computerChoice, humanChoice);
-        displayScore();
-        displayWinner(2);
+        resultsMessage = "You Lose the Round!";
     } else if (computerChoice == "PAPER" && humanChoice == "SCISSORS") {
         humanScore++;
-        displayChoice(computerChoice, humanChoice);
-        displayScore();
-        displayWinner(1);
+        resultsMessage = "You Win The Round!";
     } else if (computerChoice == "SCISSORS" && humanChoice == "ROCK") {
         humanScore++;
-        displayChoice(computerChoice, humanChoice);
-        displayScore();
-        displayWinner(1);
+        resultsMessage = "You Win The Round!";
     } else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
         computerScore++;
-        displayChoice(computerChoice, humanChoice);
-        displayScore();
-        displayWinner(2);
+        resultsMessage = "You Lose the Round!";
     } else {
-        displayWinner();
+        resultsMessage = "Tie! Try again!";
+        showFullDetails = false;
     }
+
+    renderRound(resultsMessage, computerChoice, humanChoice, showFullDetails);
 }
 
 let humanScore = 0;
